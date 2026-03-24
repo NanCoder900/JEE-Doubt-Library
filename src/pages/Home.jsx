@@ -15,10 +15,10 @@ export default function Home({ doubts, addDoubt, getSubjectCount, user, logout }
 
   const searchResults = search.trim()
     ? doubts.filter(d =>
-        (d.question || '').toLowerCase().includes(search.toLowerCase()) ||
-        (d.solution || '').toLowerCase().includes(search.toLowerCase()) ||
-        d.chapter.toLowerCase().includes(search.toLowerCase())
-      )
+      (d.question || '').toLowerCase().includes(search.toLowerCase()) ||
+      (d.solution || '').toLowerCase().includes(search.toLowerCase()) ||
+      d.chapter.toLowerCase().includes(search.toLowerCase())
+    )
     : []
 
   const countChapter = (sub, ch) => doubts.filter(d => d.subject === sub && d.chapter === ch).length
@@ -31,8 +31,10 @@ export default function Home({ doubts, addDoubt, getSubjectCount, user, logout }
           <div className="header-title">Doubt Library</div>
           <div className="header-sub">All subjects</div>
         </div>
+
+        <span className="display-name">{user?.displayName.split(" ")[0]}</span>
         {user?.photoURL && (
-          <img src={user.photoURL} className="avatar" onClick={logout} title="Sign out" />
+          <img src={user.photoURL} className="avatar" title={user?.displayName} />
         )}
       </div>
 
@@ -53,11 +55,11 @@ export default function Home({ doubts, addDoubt, getSubjectCount, user, logout }
             {searchResults.length === 0
               ? <div className="empty"><div className="empty-icon">🔍</div><div className="empty-text">No doubts match your search.</div></div>
               : searchResults.map(d => (
-                  <div key={d.id}>
-                    <div style={{ fontSize: 11, color: 'var(--text2)', marginBottom: 4 }}>{d.subject} › {d.chapter}</div>
-                    <DoubtCard doubt={d} onClick={() => navigate(`/chapter/${d.subject}/${encodeURIComponent(d.chapter)}`, { state: { openDoubt: d.id } })} />
-                  </div>
-                ))
+                <div key={d.id}>
+                  <div style={{ fontSize: 11, color: 'var(--text2)', marginBottom: 4 }}>{d.subject} › {d.chapter}</div>
+                  <DoubtCard doubt={d} onClick={() => navigate(`/chapter/${d.subject}/${encodeURIComponent(d.chapter)}`, { state: { openDoubt: d.id } })} />
+                </div>
+              ))
             }
           </>
         ) : (
